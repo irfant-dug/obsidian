@@ -10,4 +10,13 @@ Chassis Power Control: Reset
 
 #BMC Reset
 ipmitool -I lanplus -H hpetabitepve2-24-1-ipmi -U ipmi -P ipmi  mc reset cold
+
+#Turn on server
+ipmipower -u ipmi -p ipmi -h hnod7-19-50-ipmi -n
+
+#Turn off server
+ipmipower -u ipmi -p ipmi -h hnod7-19-50-ipmi -f
+
+#Server status
+ipmipower -u ipmi -p ipmi -h hnod7-19-50-ipmi -s
 ```
