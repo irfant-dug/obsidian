@@ -5,18 +5,18 @@
 Set Boot Device to bios
 
 #Power Reset
-[adm_irfant@hrud3-18-49 ~]$ ipmitool -I lanplus -H hpetabitepve2-24-1-ipmi -U ipmi -P ipmi chassis power reset
+[adm_irfant@hrud3-18-49 ~]$ ipmitool -I lanplus -H hpetabitepve-ipmi -U ipmi -P ipmi chassis power reset
 Chassis Power Control: Reset
 
 #BMC Reset
-ipmitool -I lanplus -H hpetabitepve2-24-1-ipmi -U ipmi -P ipmi  mc reset cold
+ipmitool -I lanplus -H hpetabitepveipmi -U ipmi -P ipmi  mc reset cold
 
 #Turn on server
-ipmipower -u ipmi -p ipmi -h hnod7-19-50-ipmi -n
+ipmipower -u ipmi -p ipmi -h hnod-ipmi -n
 
 #Turn off server
-ipmipower -u ipmi -p ipmi -h hnod7-19-50-ipmi -f
+ipmipower -u ipmi -p ipmi -h hnod-ipmi -f
 
 #Server status
-ipmipower -u ipmi -p ipmi -h hnod7-19-50-ipmi -s
+ipmipower -u ipmi -p ipmi -h hnod-ipmi -s
 ```
