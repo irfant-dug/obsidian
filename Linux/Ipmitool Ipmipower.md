@@ -20,3 +20,7 @@ ipmipower -u ipmi -p ipmi -h hnod-ipmi -f
 #Server status
 ipmipower -u ipmi -p ipmi -h hnod-ipmi -s
 ```
+
+```
+sudo ipmitool sdr type "Power Supply"
+```
