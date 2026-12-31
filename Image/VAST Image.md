@@ -27,6 +27,30 @@ OK
 [adm_irfant@pbld0001 distgit]$ cat sources
 SHA512 (vastnfs-4.5.13.tar.xz) = 6b4a8fc31a57bc287ed90c7551033a0465cb1a6807c385dac17af861abba757279658fdb261ba28c02e50da10b9cb48af7354b7e020862b14bad6f4217f6688e
 
+[adm_irfant@pbld0001 distgit]$ grep 4.5.13 .gitignore
+/vastnfs-4.5.13.tar.xz
+[adm_irfant@pbld0001 distgit]$ grep 'define _version' vastnfs.spec
+%{!?_version: %define _version 4.5.13}
+[adm_irfant@pbld0001 distgit]$ grep KVERSION ../build.yml
+    - --define "KVERSION {kernel}.{arch}"
+      
+[adm_irfant@pbld0001 distgit]$ cd ..
+[adm_irfant@pbld0001 4.5.13]$ ls
+build.sh  build.yml  distgit  mock.cfg
+[adm_irfant@pbld0001 4.5.13]$ ./build.sh --kernel=5.14.0-570.42.2.1.dug.el9 2>&1 | tee ~/vastnfs-4.5.13-build.log
 
+[adm_irfant@pbld0001 buildbarn]$ cd /localData/adm_irfant/buildbarn/packages/el9/vastnfs/4.5.13/distgit
+[adm_irfant@pbld0001 distgit]$ git add vastnfs.spec sources .gitignore
+[adm_irfant@pbld0001 distgit]$ git commit -m "IT-7934 build for vastnfs 4.5.13"
+[adm_irfant@pbld0001 distgit]$ git push
+[adm_irfant@pbld0001 distgit]$ rpkg tag
+Created tag vastnfs-4.5.13-OFED.4.5.1.0.1.1.gb4fdfac.multikernel.vast_6.6.4_100.fc38.x86_64
+[adm_irfant@pbld0001 distgit]$ git push --tags
+
+[adm_irfant@pbld0001 distgit]$ cd ../..
+[adm_irfant@pbld0001 vastnfs]$ cd /localData/adm_irfant/buildbarn/
+[adm_irfant@pbld0001 buildbarn]$ git add packages/el9/vastnfs/4.5.13
+[adm_irfant@pbld0001 buildbarn]$ git commit -m "IT-7934 el9: add vastnfs 4.5.13 recipe"
+[adm_irfant@pbld0001 buildbarn]$ git push
 
 ```
